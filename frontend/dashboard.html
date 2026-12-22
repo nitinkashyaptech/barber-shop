@@ -6,13 +6,7 @@
     <title>Owner Dashboard — BarberBook</title>
     <meta
       name="description"
-      content="Manage incoming appointments, confirm pending slots, and cancel bookings for your barber shop."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      content="View today's and upcoming appointments, confirm bookings, or cancel slots."
     />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
@@ -23,9 +17,8 @@
 
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="./index.html" class="nav-link">Home</a>
-          <a href="./shops.html" class="nav-link">Explore Shops</a>
           <a href="./booking.html" class="nav-link">Customer Booking</a>
-          <a href="./dashboard.html" class="nav-link active">Dashboard</a>
+          <a href="./dashboard.html" class="nav-link active">My Appointments</a>
         </nav>
 
         <div class="nav-actions">
@@ -40,7 +33,7 @@
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -52,9 +45,8 @@
     <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
       <nav class="mobile-menu-links">
         <a href="./index.html">Home</a>
-        <a href="./shops.html">Explore Shops</a>
         <a href="./booking.html">Customer Booking</a>
-        <a href="./dashboard.html" class="active">Dashboard</a>
+        <a href="./dashboard.html" class="active">My Appointments</a>
       </nav>
       <button type="button" class="btn btn-outline btn-full" id="mobile-logout-btn">Logout</button>
     </div>
@@ -62,50 +54,57 @@
     <main>
       <section class="dashboard-shell">
         <div class="container">
-          <div class="notice-bar mb-6">
-            <div>
-              <strong>Phase 1 Preview Dashboard:</strong> Displaying local preview appointments for this shop only. In Phase 4, strict server-side authentication and shop ownership checks will enforce data isolation via Express and MySQL.
-            </div>
-          </div>
+          <div class="notice-bar mb-4 hidden" id="dashboard-mode-notice"></div>
 
           <div class="dashboard-header">
             <div>
-              <p class="section-kicker">Shop Owner Workspace</p>
-              <h1 id="dashboard-shop-name">My Barber Shop</h1>
+              <p class="section-kicker" id="dashboard-today-label">Shop Owner Panel</p>
+              <h1 id="dashboard-shop-name">Loading shop...</h1>
               <p class="dashboard-owner-meta" id="dashboard-owner-meta"></p>
             </div>
-            <button type="button" class="btn btn-outline btn-sm" id="reset-demo-data-btn">
-              Reset Sample Data
+            <div class="dashboard-header-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="refresh-btn">Refresh</button>
+              <button type="button" class="btn btn-ghost btn-sm hidden" id="reset-demo-data-btn">Reset Demo Data</button>
+            </div>
+          </div>
+
+          <!-- Next Appointment Today (Single-glance barber view) -->
+          <div class="next-up-bar hidden" id="next-up-bar">
+            <div>
+              <p class="rebook-bar-label">Next Appointment Today</p>
+              <p class="next-up-title" id="next-up-title">—</p>
+              <p class="rebook-bar-meta" id="next-up-meta">—</p>
+            </div>
+            <div class="shop-card-actions" id="next-up-actions"></div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Appointment Overview">
+            <button type="button" class="kpi-card kpi-btn" data-kpi-tab="TODAY">
+              <p class="kpi-label">Today</p>
+              <p class="kpi-value is-gold" id="kpi-today">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-kpi-tab="PENDING">
+              <p class="kpi-label">Pending</p>
+              <p class="kpi-value" id="kpi-pending">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-kpi-tab="CONFIRMED">
+              <p class="kpi-label">Confirmed</p>
+              <p class="kpi-value is-green" id="kpi-confirmed">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-kpi-tab="ALL">
+              <p class="kpi-label">Total</p>
+              <p class="kpi-value" id="kpi-total">0</p>
             </button>
           </div>
 
-          <!-- Overview KPI Cards -->
-          <div class="kpi-grid" aria-label="Appointment Summary">
-            <div class="kpi-card">
-              <p class="kpi-label">Total Appointments</p>
-              <p class="kpi-value" id="kpi-total">0</p>
-            </div>
-            <div class="kpi-card">
-              <p class="kpi-label">Today's Appointments</p>
-              <p class="kpi-value" id="kpi-today">0</p>
-            </div>
-            <div class="kpi-card">
-              <p class="kpi-label">Pending Appointments</p>
-              <p class="kpi-value is-gold" id="kpi-pending">0</p>
-            </div>
-            <div class="kpi-card">
-              <p class="kpi-label">Confirmed Appointments</p>
-              <p class="kpi-value is-green" id="kpi-confirmed">0</p>
-            </div>
-          </div>
-
-          <!-- Filters & Search -->
           <div class="toolbar-row">
-            <div class="filter-tabs" role="tablist" aria-label="Filter appointments by status">
-              <button type="button" class="filter-tab is-active" data-status="ALL" role="tab" aria-selected="true">All</button>
+            <div class="filter-tabs" role="tablist" aria-label="Filter appointments">
+              <button type="button" class="filter-tab is-active" data-status="TODAY" role="tab" aria-selected="true">Today</button>
+              <button type="button" class="filter-tab" data-status="UPCOMING" role="tab" aria-selected="false">Upcoming</button>
               <button type="button" class="filter-tab" data-status="PENDING" role="tab" aria-selected="false">Pending</button>
               <button type="button" class="filter-tab" data-status="CONFIRMED" role="tab" aria-selected="false">Confirmed</button>
               <button type="button" class="filter-tab" data-status="CANCELLED" role="tab" aria-selected="false">Cancelled</button>
+              <button type="button" class="filter-tab" data-status="ALL" role="tab" aria-selected="false">All</button>
             </div>
 
             <div class="table-search">
@@ -114,23 +113,28 @@
                 type="search"
                 id="apt-search"
                 class="field-input"
-                placeholder="Search customer, phone, or ID..."
+                placeholder="Search name, mobile, or code..."
                 autocomplete="off"
               />
             </div>
           </div>
 
-          <!-- Appointments Table -->
-          <div class="table-card">
+          <p class="list-heading" id="list-heading">Today's Appointments</p>
+
+          <!-- Mobile-Friendly Card List (shown on screens < 768px) -->
+          <div class="mobile-apt-list" id="appointments-cards" aria-label="Appointments list"></div>
+
+          <!-- Desktop Table (shown on screens >= 768px) -->
+          <div class="table-card desktop-table-wrap">
             <div class="table-scroll">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th scope="col">Appointment ID</th>
-                    <th scope="col">Customer Name</th>
-                    <th scope="col">Mobile Number</th>
-                    <th scope="col">Date</th>
                     <th scope="col">Time</th>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Mobile</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Code</th>
                     <th scope="col">Status</th>
                     <th scope="col">Action</th>
                   </tr>
@@ -138,11 +142,12 @@
                 <tbody id="appointments-tbody"></tbody>
               </table>
             </div>
-            <div class="empty-state hidden" id="dashboard-empty-state" style="border: none; border-radius: 0;">
-              <h3>No Matching Appointments</h3>
-              <p>No appointments match your current filter for this shop.</p>
-              <button type="button" class="btn btn-outline btn-sm" id="clear-dashboard-filters">Clear Filters</button>
-            </div>
+          </div>
+
+          <div class="empty-state hidden" id="dashboard-empty-state">
+            <h3>No Appointments Here</h3>
+            <p id="empty-state-copy">No bookings scheduled for this view yet.</p>
+            <button type="button" class="btn btn-outline btn-sm" id="clear-dashboard-filters">Show All Appointments</button>
           </div>
         </div>
       </section>
@@ -151,13 +156,12 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-bottom">
-          <p>© <span id="footer-year">2026</span> BarberBook. All rights reserved.</p>
-          <p>Phase 1 Frontend Preview · Local Shop Isolation Simulation</p>
+          <p>© <span id="footer-year">2026</span> BarberBook</p>
+          <p>Shop Owner Schedule</p>
         </div>
       </div>
     </footer>
 
-    <!-- Appointment Detail Modal -->
     <div class="modal-backdrop" id="apt-detail-modal" role="dialog" aria-modal="true" aria-labelledby="apt-modal-title">
       <div class="modal-dialog">
         <div class="modal-header">

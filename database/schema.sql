@@ -74,7 +74,7 @@ CREATE TABLE IF NOT EXISTS appointments (
         CONCAT(shop_id, '|', appointment_date, '|', start_time),
         NULL
       )
-    ) STORED,
+    ) VIRTUAL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
@@ -84,6 +84,6 @@ CREATE TABLE IF NOT EXISTS appointments (
   KEY idx_appointments_status (status),
   CONSTRAINT fk_appointments_shop
     FOREIGN KEY (shop_id) REFERENCES shops (id)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE
+    ON DELETE RESTRICT
+    ON UPDATE RESTRICT
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

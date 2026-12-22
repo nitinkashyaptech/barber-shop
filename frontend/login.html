@@ -6,13 +6,7 @@
     <title>Shop Owner Login — BarberBook</title>
     <meta
       name="description"
-      content="Sign in to the BarberBook shop owner portal to manage appointments for your shop."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+      content="Sign in to view and manage appointments for your barber shop."
     />
     <link rel="stylesheet" href="./css/style.css" />
   </head>
@@ -23,10 +17,9 @@
 
         <nav class="nav-links" aria-label="Primary Navigation">
           <a href="./index.html" class="nav-link">Home</a>
-          <a href="./shops.html" class="nav-link">Explore Shops</a>
-          <a href="./index.html#about" class="nav-link">About Us</a>
-          <a href="./index.html#contact" class="nav-link">Contact</a>
-          <a href="./login.html" class="nav-link active">Shop Owner Login</a>
+          <a href="./shops.html" class="nav-link">Shops</a>
+          <a href="./booking.html" class="nav-link">Book Slot</a>
+          <a href="./login.html" class="nav-link active">Owner Login</a>
         </nav>
 
         <div class="nav-actions">
@@ -41,7 +34,7 @@
           aria-expanded="false"
           aria-controls="mobile-menu"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -53,30 +46,23 @@
     <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
       <nav class="mobile-menu-links">
         <a href="./index.html">Home</a>
-        <a href="./shops.html">Explore Shops</a>
-        <a href="./index.html#about">About Us</a>
-        <a href="./index.html#contact">Contact</a>
-        <a href="./login.html" class="active">Shop Owner Login</a>
+        <a href="./shops.html">Shops</a>
+        <a href="./booking.html">Book Slot</a>
+        <a href="./login.html" class="active">Owner Login</a>
       </nav>
-      <a href="./booking.html" class="btn btn-primary btn-full">Book Appointment</a>
     </div>
 
     <main>
       <section class="auth-section">
-        <div class="container" style="display: flex; justify-content: center;">
+        <div class="container">
           <div class="auth-card">
-            <p class="section-kicker">Owner Portal</p>
-            <h1>Shop Owner Login</h1>
+            <p class="section-kicker">Shop Owner Panel</p>
+            <h1>Owner Login</h1>
             <p class="auth-card-subtitle">
-              Sign in to review and manage appointments for your barber shop only.
+              Sign in to see upcoming appointments for your shop only.
             </p>
 
-            <div class="notice-bar mb-4">
-              <div>
-                <strong>Phase 1 UI Preview:</strong> Real bcrypt password verification and secure server sessions connect in Phase 4. Use a sample account below only to preview the dashboard layout.
-              </div>
-            </div>
-
+            <div class="notice-bar mb-4 hidden" id="login-mode-notice"></div>
             <div class="notice-bar notice-bar-error mb-4 hidden" id="login-error" role="alert"></div>
 
             <form class="auth-form" id="owner-login-form" novalidate>
@@ -109,12 +95,12 @@
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary btn-full mt-2">Sign In to Preview Dashboard</button>
+              <button type="submit" class="btn btn-primary btn-full mt-2" id="login-submit-btn">Sign In</button>
             </form>
 
-            <div class="demo-accounts-box">
-              <h2>Development Preview Accounts (Click to Autofill)</h2>
-              <p>Each account only previews appointments belonging to its own shop:</p>
+            <div class="demo-accounts-box hidden" id="demo-accounts-box">
+              <h2>Preview Mode Accounts (Static Demo Only)</h2>
+              <p>On your live EC2 server, use the email &amp; password printed by <code>seed_owners.php</code>.</p>
               <div class="demo-account-list" id="demo-account-list"></div>
             </div>
           </div>
@@ -125,8 +111,8 @@
     <footer class="site-footer">
       <div class="container">
         <div class="footer-bottom">
-          <p>© <span id="footer-year">2026</span> BarberBook. All rights reserved.</p>
-          <p>Phase 1 Frontend Preview · Not Connected to Auth Backend</p>
+          <p>© <span id="footer-year">2026</span> BarberBook</p>
+          <a href="./index.html">Back to Home</a>
         </div>
       </div>
     </footer>
