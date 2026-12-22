@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Control Panel — BarberBook</title>
+    <meta
+      name="description"
+      content="Approve new shops, manage owners, suspend or edit listings, and view all bookings."
+    />
+    <link rel="stylesheet" href="./css/style.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-mark">Barber<span>Book</span></a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./shops.html" class="nav-link">Shops</a>
+          <a href="./register.html" class="nav-link">Add Shop</a>
+          <a href="./admin.html" class="nav-link active">Admin Panel</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="admin-logout-btn">Logout</button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <nav class="mobile-menu-links">
+        <a href="./index.html">Home</a>
+        <a href="./shops.html">Shops</a>
+        <a href="./register.html">Add Shop</a>
+        <a href="./admin.html" class="active">Admin Panel</a>
+      </nav>
+      <button type="button" class="btn btn-outline btn-full" id="admin-mobile-logout-btn">Logout</button>
+    </div>
+
+    <main>
+      <section class="dashboard-shell">
+        <div class="container">
+          <div class="notice-bar mb-4 hidden" id="admin-mode-notice"></div>
+
+          <div class="dashboard-header">
+            <div>
+              <p class="section-kicker">Platform Admin Panel</p>
+              <h1>Manage Shops &amp; Owners</h1>
+              <p class="dashboard-owner-meta" id="admin-meta">Loading...</p>
+            </div>
+            <div class="dashboard-header-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="admin-refresh-btn">Refresh</button>
+              <button type="button" class="btn btn-primary btn-sm" id="admin-open-add-tab">+ Add Shop</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" aria-label="Platform Overview">
+            <button type="button" class="kpi-card kpi-btn" data-admin-kpi="SHOPS">
+              <p class="kpi-label">Total Shops</p>
+              <p class="kpi-value" id="adm-kpi-total">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-admin-kpi="PENDING">
+              <p class="kpi-label">Pending Approval</p>
+              <p class="kpi-value is-gold" id="adm-kpi-pending">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-admin-kpi="APPROVED">
+              <p class="kpi-label">Live Shops</p>
+              <p class="kpi-value is-green" id="adm-kpi-approved">0</p>
+            </button>
+            <button type="button" class="kpi-card kpi-btn" data-admin-kpi="APPOINTMENTS">
+              <p class="kpi-label">Today's Bookings</p>
+              <p class="kpi-value" id="adm-kpi-today">0</p>
+            </button>
+          </div>
+
+          <div class="toolbar-row">
+            <div class="filter-tabs" role="tablist" aria-label="Admin sections">
+              <button type="button" class="filter-tab is-active" data-admin-tab="PENDING" role="tab" aria-selected="true">Pending</button>
+              <button type="button" class="filter-tab" data-admin-tab="SHOPS" role="tab" aria-selected="false">All Shops</button>
+              <button type="button" class="filter-tab" data-admin-tab="ADD" role="tab" aria-selected="false">Add Shop</button>
+              <button type="button" class="filter-tab" data-admin-tab="APPOINTMENTS" role="tab" aria-selected="false">All Bookings</button>
+            </div>
+
+            <div class="table-search" id="admin-search-wrap">
+              <label for="admin-search" class="sr-only">Search</label>
+              <input type="search" id="admin-search" class="field-input" placeholder="Search shop, owner, or area..." autocomplete="off" />
+            </div>
+          </div>
+
+          <!-- Shops View (Pending / All Shops) -->
+          <div id="admin-shops-section">
+            <p class="list-heading" id="admin-shops-heading">Shops</p>
+            <div class="mobile-apt-list" id="admin-shops-cards"></div>
+            <div class="table-card desktop-table-wrap" id="admin-shops-table-wrap">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Shop</th>
+                      <th scope="col">Owner</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Today / Total</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-shops-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="empty-state hidden" id="admin-shops-empty">
+              <h3>No Shops Here</h3>
+              <p id="admin-shops-empty-copy">No pending shop registrations right now.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="admin-show-all-shops">View All Shops</button>
+            </div>
+          </div>
+
+          <!-- Direct Add Shop + Owner Form -->
+          <div id="admin-add-section" class="hidden">
+            <div class="register-card">
+              <h2 class="form-section-title">Add New Shop &amp; Owner (Live Immediately)</h2>
+              <p class="section-subtitle mb-4">Create an owner account and approve the shop in one step.</p>
+              <div class="notice-bar notice-bar-error mb-4 hidden" id="admin-add-error" role="alert"></div>
+
+              <form id="admin-add-shop-form" class="form-stack" novalidate>
+                <div class="booking-form-grid">
+                  <div class="field-group">
+                    <label for="add-owner-name" class="field-label">Owner Name *</label>
+                    <input type="text" id="add-owner-name" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-owner-phone" class="field-label">Owner Mobile (10-digit) *</label>
+                    <input type="tel" id="add-owner-phone" class="field-input mono" maxlength="10" inputmode="numeric" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-owner-email" class="field-label">Owner Login Email *</label>
+                    <input type="email" id="add-owner-email" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-owner-password" class="field-label">Initial Password (min 8 chars) *</label>
+                    <input type="text" id="add-owner-password" class="field-input mono" placeholder="Set password to share" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-shop-name" class="field-label">Shop Name *</label>
+                    <input type="text" id="add-shop-name" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-area" class="field-label">Area / Locality *</label>
+                    <input type="text" id="add-area" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-address" class="field-label">Full Address *</label>
+                    <input type="text" id="add-address" class="field-input" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-city" class="field-label">City *</label>
+                    <input type="text" id="add-city" class="field-input" value="Aligarh" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-hours" class="field-label">Opening Hours</label>
+                    <input type="text" id="add-hours" class="field-input" value="10:00 AM – 08:00 PM" />
+                  </div>
+                  <div class="field-group">
+                    <label for="add-chairs" class="field-label">Chairs</label>
+                    <input type="number" id="add-chairs" class="field-input mono" value="3" min="1" max="20" />
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label for="add-services" class="field-label">Services (comma separated)</label>
+                  <input type="text" id="add-services" class="field-input" placeholder="Haircut, Beard Trim, Shave" />
+                </div>
+                <div class="field-group">
+                  <label for="add-description" class="field-label">Description</label>
+                  <textarea id="add-description" class="field-input field-textarea" rows="2"></textarea>
+                </div>
+                <div class="booking-nav-actions">
+                  <button type="button" class="btn btn-outline" id="admin-cancel-add">Cancel</button>
+                  <button type="submit" class="btn btn-primary" id="admin-add-submit">Create &amp; Approve Shop</button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- All Appointments Across All Shops -->
+          <div id="admin-apts-section" class="hidden">
+            <div class="toolbar-row">
+              <p class="list-heading" id="admin-apts-heading">All Bookings</p>
+              <div class="table-search">
+                <label for="admin-apt-shop-filter" class="sr-only">Filter by shop</label>
+                <select id="admin-apt-shop-filter" class="field-select">
+                  <option value="">All Shops</option>
+                </select>
+              </div>
+            </div>
+            <div class="mobile-apt-list" id="admin-apts-cards"></div>
+            <div class="table-card desktop-table-wrap" id="admin-apts-table-wrap">
+              <div class="table-scroll">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Time &amp; Date</th>
+                      <th scope="col">Shop</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Mobile</th>
+                      <th scope="col">Status</th>
+                      <th scope="col">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="admin-apts-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="empty-state hidden" id="admin-apts-empty">
+              <h3>No Bookings Found</h3>
+              <p>No appointments match this filter yet.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© <span id="footer-year">2026</span> BarberBook</p>
+          <p>Admin Control Panel</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Edit Shop Modal -->
+    <div class="modal-backdrop" id="edit-shop-modal" role="dialog" aria-modal="true" aria-labelledby="edit-shop-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="edit-shop-title">Edit Shop Details</h2>
+          <button type="button" class="modal-close" id="edit-shop-close" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="edit-shop-form" novalidate>
+          <div class="modal-body form-stack">
+            <input type="hidden" id="edit-shop-id" />
+            <div class="field-group">
+              <label for="edit-name" class="field-label">Shop Name</label>
+              <input type="text" id="edit-name" class="field-input" required />
+            </div>
+            <div class="booking-form-grid">
+              <div class="field-group">
+                <label for="edit-area" class="field-label">Area</label>
+                <input type="text" id="edit-area" class="field-input" required />
+              </div>
+              <div class="field-group">
+                <label for="edit-city" class="field-label">City</label>
+                <input type="text" id="edit-city" class="field-input" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="edit-address" class="field-label">Address</label>
+              <input type="text" id="edit-address" class="field-input" required />
+            </div>
+            <div class="booking-form-grid">
+              <div class="field-group">
+                <label for="edit-hours" class="field-label">Hours</label>
+                <input type="text" id="edit-hours" class="field-input" />
+              </div>
+              <div class="field-group">
+                <label for="edit-chairs" class="field-label">Chairs</label>
+                <input type="number" id="edit-chairs" class="field-input mono" min="1" max="20" />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="edit-phone" class="field-label">Shop Phone</label>
+              <input type="text" id="edit-phone" class="field-input mono" />
+            </div>
+            <div class="field-group">
+              <label for="edit-services" class="field-label">Services (comma separated)</label>
+              <input type="text" id="edit-services" class="field-input" />
+            </div>
+            <div class="field-group">
+              <label for="edit-description" class="field-label">Description</label>
+              <textarea id="edit-description" class="field-input field-textarea" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline btn-sm" id="edit-shop-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="edit-shop-save">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Reset Owner Password Modal -->
+    <div class="modal-backdrop" id="reset-pass-modal" role="dialog" aria-modal="true" aria-labelledby="reset-pass-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="reset-pass-title">Reset Owner Password</h2>
+          <button type="button" class="modal-close" id="reset-pass-close" aria-label="Close modal">&times;</button>
+        </div>
+        <form id="reset-pass-form" novalidate>
+          <div class="modal-body form-stack">
+            <input type="hidden" id="reset-owner-user-id" />
+            <p class="section-subtitle" id="reset-owner-label"></p>
+            <div class="field-group">
+              <label for="reset-new-password" class="field-label">New Password (min 8 chars)</label>
+              <input type="text" id="reset-new-password" class="field-input mono" placeholder="Enter new password" required />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline btn-sm" id="reset-pass-cancel">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="reset-pass-save">Update Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./js/data.js?v=4"></script>
+    <script src="./js/main.js?v=4"></script>
+    <script src="./js/admin.js?v=4"></script>
+  </body>
+</html>

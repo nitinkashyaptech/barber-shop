@@ -10,6 +10,7 @@
     appointments: 'barberbook_preview_appointments_v2',
     ownerSession: 'barberbook_preview_owner_session_v2',
     regularShop: 'barberbook_regular_shop_v1',
+    previewShops: 'barberbook_preview_shops_v1',
   };
 
   var FIXED_SLOTS = [
@@ -65,6 +66,14 @@
   ];
 
   // Static preview fallback ONLY (never used when PHP backend is available)
+  var PREVIEW_ADMIN = {
+    user_id: 900,
+    name: 'Platform Admin',
+    email: 'admin@barberbook.local',
+    preview_pass: 'admin123',
+    role: 'ADMIN',
+  };
+
   var PREVIEW_OWNERS = [
     { user_id: 101, shop_id: 1, name: 'Arjun Verma', email: 'owner.royal@barberbook.local', preview_pass: 'royal123', shop_name: 'Royal Hair Studio', area: 'Civil Lines', city: 'Aligarh' },
     { user_id: 102, shop_id: 2, name: 'Imran Siddiqui', email: 'owner.classic@barberbook.local', preview_pass: 'classic123', shop_name: 'Classic Cuts', area: 'Ramghat Road', city: 'Aligarh' },
@@ -229,6 +238,46 @@
     }
   }
 
+  function createInitialPreviewShops() {
+    return SAMPLE_SHOPS.map(function (shop, idx) {
+      var owner = PREVIEW_OWNERS[idx] || {};
+      return Object.assign({}, shop, {
+        owner_user_id: owner.user_id || 100 + idx,
+        owner_name: owner.name || 'Owner',
+        owner_email: owner.email || '',
+        owner_phone: String(shop.phone || '').replace(/\D+/g, '').slice(-10),
+        preview_pass: owner.preview_pass || 'owner123',
+        approval_status: 'APPROVED',
+        is_active: true,
+        total_bookings: 0,
+        today_bookings: 0,
+      });
+    });
+  }
+
+  function loadPreviewShops() {
+    try {
+      var raw = global.localStorage.getItem(STORAGE_KEYS.previewShops);
+      if (!raw) {
+        var seeded = createInitialPreviewShops();
+        savePreviewShops(seeded);
+        return seeded;
+      }
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length ? parsed : createInitialPreviewShops();
+    } catch (err) {
+      return createInitialPreviewShops();
+    }
+  }
+
+  function savePreviewShops(list) {
+    try {
+      global.localStorage.setItem(STORAGE_KEYS.previewShops, JSON.stringify(list));
+    } catch (err) {
+      // Ignore storage errors
+    }
+  }
+
   function getShopById(id) {
     var numId = Number(id);
     return SAMPLE_SHOPS.find(function (s) { return s.id === numId; }) || null;
@@ -290,6 +339,7 @@
     STORAGE_KEYS: STORAGE_KEYS,
     FIXED_SLOTS: FIXED_SLOTS,
     SAMPLE_SHOPS: SAMPLE_SHOPS,
+    PREVIEW_ADMIN: PREVIEW_ADMIN,
     PREVIEW_OWNERS: PREVIEW_OWNERS,
     apiRequest: apiRequest,
     getTodayISO: getTodayISO,
@@ -300,6 +350,8 @@
     setRegularShop: setRegularShop,
     clearRegularShop: clearRegularShop,
     getShopById: getShopById,
+    loadPreviewShops: loadPreviewShops,
+    savePreviewShops: savePreviewShops,
     loadPreviewAppointments: loadPreviewAppointments,
     savePreviewAppointments: savePreviewAppointments,
     getPreviewOwnerSession: getPreviewOwnerSession,

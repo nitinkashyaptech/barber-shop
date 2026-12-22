@@ -63,3 +63,15 @@ function require_owner_session(): array
 
     return $owner;
 }
+
+function require_admin_session(): array
+{
+    start_secure_session();
+    $admin = $_SESSION['admin'] ?? null;
+
+    if (!is_array($admin) || empty($admin['user_id']) || ($admin['role'] ?? '') !== 'ADMIN') {
+        send_error('Admin authentication required. Please sign in.', 401);
+    }
+
+    return $admin;
+}

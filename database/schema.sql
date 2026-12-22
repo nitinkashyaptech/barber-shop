@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS users (
   email VARCHAR(150) NOT NULL,
   phone VARCHAR(20) DEFAULT NULL,
   password_hash VARCHAR(255) NOT NULL,
-  role ENUM('CUSTOMER', 'SHOP_OWNER') NOT NULL DEFAULT 'CUSTOMER',
+  role ENUM('CUSTOMER', 'SHOP_OWNER', 'ADMIN') NOT NULL DEFAULT 'CUSTOMER',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_users_email (email),
@@ -41,10 +41,12 @@ CREATE TABLE IF NOT EXISTS shops (
   services_json JSON DEFAULT NULL,
   image_url VARCHAR(255) DEFAULT NULL,
   is_active TINYINT(1) NOT NULL DEFAULT 1,
+  approval_status ENUM('PENDING', 'APPROVED', 'SUSPENDED') NOT NULL DEFAULT 'APPROVED',
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   KEY idx_shops_owner (owner_user_id),
   KEY idx_shops_active_city (is_active, city),
+  KEY idx_shops_approval (approval_status),
   KEY idx_shops_name (name),
   CONSTRAINT fk_shops_owner
     FOREIGN KEY (owner_user_id) REFERENCES users (id)

@@ -70,9 +70,11 @@ mysql -e "ALTER USER '${DB_USER}'@'127.0.0.1' IDENTIFIED BY '${SQL_DB_PASS}';"
 mysql -e "GRANT SELECT, INSERT, UPDATE, DELETE ON \`${DB_NAME}\`.* TO '${DB_USER}'@'127.0.0.1';"
 mysql -e "FLUSH PRIVILEGES;"
 
-echo "[6/7] Importing schema, seeding owners (bcrypt), and seeding sample shops..."
+echo "[6/7] Importing schema, migrating admin fields, seeding owners & admin..."
 mysql "${DB_NAME}" < "${APP_DIR}/database/schema.sql"
+php "${APP_DIR}/database/migrate_admin.php"
 php "${APP_DIR}/database/seed_owners.php"
+php "${APP_DIR}/database/seed_admin.php"
 mysql "${DB_NAME}" < "${APP_DIR}/database/seed.sql"
 
 echo "[7/7] Configuring Apache2 VirtualHost..."

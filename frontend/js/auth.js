@@ -37,19 +37,22 @@
       '<div><strong>Preview Mode:</strong> PHP backend is not running in this static preview. Live EC2 uses MySQL + bcrypt authentication.</div>';
     if (demoBox && demoList) {
       demoBox.classList.remove('hidden');
-      demoList.innerHTML = Data.PREVIEW_OWNERS.map(function (owner) {
-        return (
-          '<button type="button" class="demo-account-btn" data-email="' +
-          escapeHTML(owner.email) +
-          '" data-pass="' +
-          escapeHTML(owner.preview_pass) +
-          '"><strong>' +
-          escapeHTML(owner.shop_name) +
-          '</strong><span>' +
-          escapeHTML(owner.email) +
-          '</span></button>'
-        );
-      }).join('');
+      var previewAccounts = [Data.PREVIEW_ADMIN].concat(Data.PREVIEW_OWNERS);
+      demoList.innerHTML = previewAccounts
+        .map(function (acc) {
+          return (
+            '<button type="button" class="demo-account-btn" data-email="' +
+            escapeHTML(acc.email) +
+            '" data-pass="' +
+            escapeHTML(acc.preview_pass) +
+            '"><strong>' +
+            escapeHTML(acc.role === 'ADMIN' ? 'Admin Panel' : acc.shop_name) +
+            '</strong><span>' +
+            escapeHTML(acc.email) +
+            '</span></button>'
+          );
+        })
+        .join('');
       demoList.querySelectorAll('.demo-account-btn').forEach(function (btn) {
         btn.addEventListener('click', function () {
           emailInput.value = btn.getAttribute('data-email');
@@ -68,10 +71,10 @@
     });
   }
 
-  // Check if PHP auth API is live and if owner is already signed in
+  // Check if PHP auth API is live and if admin or owner is already signed in
   Data.apiRequest('./api/auth/me.php')
-    .then(function () {
-      window.location.href = './dashboard.html';
+    .then(function (data) {
+      window.location.href = (data && data.redirect) || (data && data.role === 'ADMIN' ? './admin.html' : './dashboard.html');
     })
     .catch(function (err) {
       if (err && err.code === 'API_ERROR' && err.status === 401) {
@@ -83,8 +86,9 @@
         return;
       }
       // Static preview mode
-      if (Data.getPreviewOwnerSession()) {
-        window.location.href = './dashboard.html';
+      var existing = Data.getPreviewOwnerSession();
+      if (existing) {
+        window.location.href = existing.role === 'ADMIN' ? './admin.html' : './dashboard.html';
         return;
       }
       enableStaticPreviewUI();
@@ -110,8 +114,8 @@
         method: 'POST',
         body: { email: email, password: password },
       })
-        .then(function () {
-          window.location.href = './dashboard.html';
+        .then(function (data) {
+          window.location.href = (data && data.redirect) || (data && data.role === 'ADMIN' ? './admin.html' : './dashboard.html');
         })
         .catch(function (err) {
           if (err && err.code === 'PHP_NOT_RUNNING') {
@@ -128,24 +132,45 @@
       return;
     }
 
-    var matched = Data.PREVIEW_OWNERS.find(function (o) {
-      return o.email.toLowerCase() === email && o.preview_pass === password;
-    });
-
-    if (!matched) {
-      showError('Invalid email or password.');
+    // Static preview login: check Admin first, then preview shops
+    if (Data.PREVIEW_ADMIN && Data.PREVIEW_ADMIN.email.toLowerCase() === email && Data.PREVIEW_ADMIN.preview_pass === password) {
+      Data.setPreviewOwnerSession({
+        user_id: Data.PREVIEW_ADMIN.user_id,
+        name: Data.PREVIEW_ADMIN.name,
+        email: Data.PREVIEW_ADMIN.email,
+        role: 'ADMIN',
+      });
+      window.location.href = './admin.html';
       return;
     }
 
-    Data.setPreviewOwnerSession({
-      user_id: matched.user_id,
-      shop_id: matched.shop_id,
-      name: matched.name,
-      email: matched.email,
-      shop_name: matched.shop_name,
-      area: matched.area,
-      city: matched.city,
+    var shopMatch = Data.loadPreviewShops().find(function (s) {
+      return String(s.owner_email || '').toLowerCase() === email && s.preview_pass === password;
     });
-    window.location.href = './dashboard.html';
+
+    if (shopMatch) {
+      if (shopMatch.approval_status === 'PENDING') {
+        showError('Your shop is waiting for admin approval. Sign in as Admin to approve it.');
+        return;
+      }
+      if (shopMatch.approval_status === 'SUSPENDED') {
+        showError('Your shop is currently suspended. Contact the admin to activate it.');
+        return;
+      }
+      Data.setPreviewOwnerSession({
+        user_id: shopMatch.owner_user_id,
+        shop_id: shopMatch.id,
+        name: shopMatch.owner_name,
+        email: shopMatch.owner_email,
+        role: 'SHOP_OWNER',
+        shop_name: shopMatch.name,
+        area: shopMatch.area,
+        city: shopMatch.city,
+      });
+      window.location.href = './dashboard.html';
+      return;
+    }
+
+    showError('Invalid email or password.');
   });
 })();

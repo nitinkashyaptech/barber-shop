@@ -342,6 +342,10 @@
           window.location.href = './login.html';
           return;
         }
+        if (session.role === 'ADMIN') {
+          window.location.href = './admin.html';
+          return;
+        }
         state.apiLive = false;
         state.owner = session;
         state.appointments = Data.loadPreviewAppointments()

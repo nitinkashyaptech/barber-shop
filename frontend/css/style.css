@@ -1619,6 +1619,67 @@ ol {
   }
 }
 
+/* Register Shop & Admin Panel */
+.register-card {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-section-title {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+}
+
+.form-divider {
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 84px;
+  line-height: 1.5;
+}
+
+.row-subtext {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.auth-inline-note {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.auth-signup-box {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 600px) {
+  .register-card {
+    padding: 20px 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

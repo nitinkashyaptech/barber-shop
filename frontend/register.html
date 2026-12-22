@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register Your Shop — BarberBook</title>
+    <meta
+      name="description"
+      content="Create a shop owner account and list your barber shop on BarberBook."
+    />
+    <link rel="stylesheet" href="./css/style.css?v=4" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-mark">Barber<span>Book</span></a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./shops.html" class="nav-link">Shops</a>
+          <a href="./booking.html" class="nav-link">Book Slot</a>
+          <a href="./register.html" class="nav-link active">Add Shop</a>
+          <a href="./login.html" class="nav-link">Login</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="./login.html" class="btn btn-outline btn-sm">Login</a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <nav class="mobile-menu-links">
+        <a href="./index.html">Home</a>
+        <a href="./shops.html">Shops</a>
+        <a href="./booking.html">Book Slot</a>
+        <a href="./register.html" class="active">Add Shop</a>
+        <a href="./login.html">Login</a>
+      </nav>
+    </div>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <p class="section-kicker">Shop Partner Signup</p>
+          <h1>Register Your Barber Shop</h1>
+          <p>Create your owner account and add your shop details. Once approved by the admin, customers can book your slots online.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="register-card">
+            <div class="notice-bar mb-4 hidden" id="register-mode-notice"></div>
+            <div class="notice-bar notice-bar-error mb-4 hidden" id="register-error" role="alert"></div>
+
+            <div class="hidden" id="register-success-box">
+              <div class="notice-bar notice-bar-success mb-4">
+                <div>
+                  <strong>Registration Submitted!</strong>
+                  <span id="register-success-msg">Your shop is now waiting for admin approval.</span>
+                </div>
+              </div>
+              <p class="section-subtitle mb-4">
+                After the admin approves your shop, sign in on the Login page using your email and password to view your daily appointments.
+              </p>
+              <div class="hero-actions">
+                <a href="./login.html" class="btn btn-primary">Go to Login</a>
+                <a href="./index.html" class="btn btn-outline">Back to Home</a>
+              </div>
+            </div>
+
+            <form id="register-shop-form" class="form-stack" novalidate>
+              <div>
+                <h2 class="form-section-title">01. Owner Account Details</h2>
+                <div class="booking-form-grid">
+                  <div class="field-group">
+                    <label for="reg-owner-name" class="field-label">Owner Full Name *</label>
+                    <input type="text" id="reg-owner-name" class="field-input" placeholder="e.g. Salman Khan" maxlength="100" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-owner-phone" class="field-label">Mobile Number (10-digit) *</label>
+                    <input type="tel" id="reg-owner-phone" class="field-input mono" placeholder="e.g. 9876543210" maxlength="10" inputmode="numeric" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-email" class="field-label">Email Address *</label>
+                    <input type="email" id="reg-email" class="field-input" placeholder="shop@example.com" autocomplete="username" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-password" class="field-label">Create Password (min 8 chars) *</label>
+                    <div class="input-with-toggle">
+                      <input type="password" id="reg-password" class="field-input" placeholder="At least 8 characters" autocomplete="new-password" required />
+                      <button type="button" class="password-toggle" id="reg-toggle-pass">Show</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-divider">
+                <h2 class="form-section-title">02. Shop Details</h2>
+                <div class="booking-form-grid">
+                  <div class="field-group">
+                    <label for="reg-shop-name" class="field-label">Shop Name *</label>
+                    <input type="text" id="reg-shop-name" class="field-input" placeholder="e.g. Modern Men's Salon" maxlength="120" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-area" class="field-label">Area / Locality *</label>
+                    <input type="text" id="reg-area" class="field-input" placeholder="e.g. Civil Lines" maxlength="100" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-address" class="field-label">Full Address *</label>
+                    <input type="text" id="reg-address" class="field-input" placeholder="Near landmark, street name" maxlength="255" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-city" class="field-label">City *</label>
+                    <input type="text" id="reg-city" class="field-input" value="Aligarh" maxlength="100" required />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-hours" class="field-label">Opening Hours</label>
+                    <input type="text" id="reg-hours" class="field-input" value="10:00 AM – 08:00 PM" maxlength="80" />
+                  </div>
+                  <div class="field-group">
+                    <label for="reg-chairs" class="field-label">Barber Chairs</label>
+                    <input type="number" id="reg-chairs" class="field-input mono" value="3" min="1" max="20" />
+                  </div>
+                </div>
+
+                <div class="field-group mt-4">
+                  <label for="reg-services" class="field-label">Services (comma separated)</label>
+                  <input type="text" id="reg-services" class="field-input" placeholder="Haircut, Beard Trim, Skin Fade, Head Massage" />
+                </div>
+
+                <div class="field-group mt-4">
+                  <label for="reg-description" class="field-label">Short Description</label>
+                  <textarea id="reg-description" class="field-input field-textarea" rows="3" maxlength="600" placeholder="Tell customers what your shop is known for..."></textarea>
+                </div>
+              </div>
+
+              <div class="booking-nav-actions">
+                <p class="auth-inline-note">Already have an account? <a href="./login.html" class="phone-link">Sign In</a></p>
+                <button type="submit" class="btn btn-primary" id="reg-submit-btn">Submit Shop for Approval</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© <span id="footer-year">2026</span> BarberBook</p>
+          <div class="footer-inline-links">
+            <a href="./index.html">Home</a>
+            <a href="./shops.html">Shops</a>
+            <a href="./login.html">Login</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/data.js?v=4"></script>
+    <script src="./js/main.js?v=4"></script>
+    <script src="./js/register.js?v=4"></script>
+  </body>
+</html>

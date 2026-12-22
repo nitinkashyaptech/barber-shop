@@ -8,7 +8,7 @@
       name="description"
       content="Sign in to view and manage appointments for your barber shop."
     />
-    <link rel="stylesheet" href="./css/style.css?v=3" />
+    <link rel="stylesheet" href="./css/style.css?v=4" />
   </head>
   <body>
     <header class="site-header">
@@ -19,7 +19,8 @@
           <a href="./index.html" class="nav-link">Home</a>
           <a href="./shops.html" class="nav-link">Shops</a>
           <a href="./booking.html" class="nav-link">Book Slot</a>
-          <a href="./login.html" class="nav-link active">Owner Login</a>
+          <a href="./register.html" class="nav-link">Add Shop</a>
+          <a href="./login.html" class="nav-link active">Login</a>
         </nav>
 
         <div class="nav-actions">
@@ -48,7 +49,8 @@
         <a href="./index.html">Home</a>
         <a href="./shops.html">Shops</a>
         <a href="./booking.html">Book Slot</a>
-        <a href="./login.html" class="active">Owner Login</a>
+        <a href="./register.html">Add Shop</a>
+        <a href="./login.html" class="active">Login</a>
       </nav>
     </div>
 
@@ -56,10 +58,10 @@
       <section class="auth-section">
         <div class="container">
           <div class="auth-card">
-            <p class="section-kicker">Shop Owner Panel</p>
-            <h1>Owner Login</h1>
+            <p class="section-kicker">Owner &amp; Admin Panel</p>
+            <h1>Sign In</h1>
             <p class="auth-card-subtitle">
-              Sign in to see upcoming appointments for your shop only.
+              Shop owners manage their appointments. Admins approve shops and manage all accounts.
             </p>
 
             <div class="notice-bar mb-4 hidden" id="login-mode-notice"></div>
@@ -98,9 +100,13 @@
               <button type="submit" class="btn btn-primary btn-full mt-2" id="login-submit-btn">Sign In</button>
             </form>
 
+            <div class="auth-signup-box">
+              Want to list your barber shop? <a href="./register.html" class="phone-link">Register Your Shop</a>
+            </div>
+
             <div class="demo-accounts-box hidden" id="demo-accounts-box">
               <h2>Preview Mode Accounts (Static Demo Only)</h2>
-              <p>On your live EC2 server, use the email &amp; password printed by <code>seed_owners.php</code>.</p>
+              <p>On your live EC2 server, use your real Owner or Admin email &amp; password.</p>
               <div class="demo-account-list" id="demo-account-list"></div>
             </div>
           </div>
@@ -117,8 +123,8 @@
       </div>
     </footer>
 
-    <script src="./js/data.js?v=3"></script>
-    <script src="./js/main.js?v=3"></script>
-    <script src="./js/auth.js?v=3"></script>
+    <script src="./js/data.js?v=4"></script>
+    <script src="./js/main.js?v=4"></script>
+    <script src="./js/auth.js?v=4"></script>
   </body>
 </html>
