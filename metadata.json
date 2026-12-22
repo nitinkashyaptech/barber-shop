@@ -1,0 +1,6 @@
+{
+  "name": "BarberBook",
+  "description": "Multi-shop barber appointment booking platform for discovering trusted barber shops, booking fixed time slots, and managing shop appointments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Dashboard — BarberBook</title>
+    <meta
+      name="description"
+      content="Manage incoming appointments, confirm pending slots, and cancel bookings for your barber shop."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-mark">Barber<span>Book</span></a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./shops.html" class="nav-link">Explore Shops</a>
+          <a href="./booking.html" class="nav-link">Customer Booking</a>
+          <a href="./dashboard.html" class="nav-link active">Dashboard</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="logout-btn">Logout</button>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <nav class="mobile-menu-links">
+        <a href="./index.html">Home</a>
+        <a href="./shops.html">Explore Shops</a>
+        <a href="./booking.html">Customer Booking</a>
+        <a href="./dashboard.html" class="active">Dashboard</a>
+      </nav>
+      <button type="button" class="btn btn-outline btn-full" id="mobile-logout-btn">Logout</button>
+    </div>
+
+    <main>
+      <section class="dashboard-shell">
+        <div class="container">
+          <div class="notice-bar mb-6">
+            <div>
+              <strong>Phase 1 Preview Dashboard:</strong> Displaying local preview appointments for this shop only. In Phase 4, strict server-side authentication and shop ownership checks will enforce data isolation via Express and MySQL.
+            </div>
+          </div>
+
+          <div class="dashboard-header">
+            <div>
+              <p class="section-kicker">Shop Owner Workspace</p>
+              <h1 id="dashboard-shop-name">My Barber Shop</h1>
+              <p class="dashboard-owner-meta" id="dashboard-owner-meta"></p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="reset-demo-data-btn">
+              Reset Sample Data
+            </button>
+          </div>
+
+          <!-- Overview KPI Cards -->
+          <div class="kpi-grid" aria-label="Appointment Summary">
+            <div class="kpi-card">
+              <p class="kpi-label">Total Appointments</p>
+              <p class="kpi-value" id="kpi-total">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Today's Appointments</p>
+              <p class="kpi-value" id="kpi-today">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Pending Appointments</p>
+              <p class="kpi-value is-gold" id="kpi-pending">0</p>
+            </div>
+            <div class="kpi-card">
+              <p class="kpi-label">Confirmed Appointments</p>
+              <p class="kpi-value is-green" id="kpi-confirmed">0</p>
+            </div>
+          </div>
+
+          <!-- Filters & Search -->
+          <div class="toolbar-row">
+            <div class="filter-tabs" role="tablist" aria-label="Filter appointments by status">
+              <button type="button" class="filter-tab is-active" data-status="ALL" role="tab" aria-selected="true">All</button>
+              <button type="button" class="filter-tab" data-status="PENDING" role="tab" aria-selected="false">Pending</button>
+              <button type="button" class="filter-tab" data-status="CONFIRMED" role="tab" aria-selected="false">Confirmed</button>
+              <button type="button" class="filter-tab" data-status="CANCELLED" role="tab" aria-selected="false">Cancelled</button>
+            </div>
+
+            <div class="table-search">
+              <label for="apt-search" class="sr-only">Search appointments</label>
+              <input
+                type="search"
+                id="apt-search"
+                class="field-input"
+                placeholder="Search customer, phone, or ID..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <!-- Appointments Table -->
+          <div class="table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Appointment ID</th>
+                    <th scope="col">Customer Name</th>
+                    <th scope="col">Mobile Number</th>
+                    <th scope="col">Date</th>
+                    <th scope="col">Time</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="appointments-tbody"></tbody>
+              </table>
+            </div>
+            <div class="empty-state hidden" id="dashboard-empty-state" style="border: none; border-radius: 0;">
+              <h3>No Matching Appointments</h3>
+              <p>No appointments match your current filter for this shop.</p>
+              <button type="button" class="btn btn-outline btn-sm" id="clear-dashboard-filters">Clear Filters</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-bottom">
+          <p>© <span id="footer-year">2026</span> BarberBook. All rights reserved.</p>
+          <p>Phase 1 Frontend Preview · Local Shop Isolation Simulation</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Appointment Detail Modal -->
+    <div class="modal-backdrop" id="apt-detail-modal" role="dialog" aria-modal="true" aria-labelledby="apt-modal-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="apt-modal-title">Appointment Details</h2>
+          <button type="button" class="modal-close" id="apt-modal-close" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="apt-modal-body"></div>
+        <div class="modal-footer" id="apt-modal-footer"></div>
+      </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+    <script src="./js/dashboard.js"></script>
+  </body>
+</html>

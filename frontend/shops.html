@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Shops — BarberBook</title>
+    <meta
+      name="description"
+      content="Browse trusted barber shops by name or location and book your grooming appointment online."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="./index.html" class="brand-mark">Barber<span>Book</span></a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="./index.html" class="nav-link">Home</a>
+          <a href="./shops.html" class="nav-link active">Explore Shops</a>
+          <a href="./index.html#about" class="nav-link">About Us</a>
+          <a href="./index.html#contact" class="nav-link">Contact</a>
+          <a href="./login.html" class="nav-link">Shop Owner Login</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="./booking.html" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+      <nav class="mobile-menu-links">
+        <a href="./index.html">Home</a>
+        <a href="./shops.html" class="active">Explore Shops</a>
+        <a href="./index.html#about">About Us</a>
+        <a href="./index.html#contact">Contact</a>
+        <a href="./login.html">Shop Owner Login</a>
+      </nav>
+      <a href="./booking.html" class="btn btn-primary btn-full">Book Appointment</a>
+    </div>
+
+    <main>
+      <section class="page-banner">
+        <div class="container">
+          <p class="section-kicker">Shop Directory</p>
+          <h1>Explore Barber Shops</h1>
+          <p>
+            Search by shop name or neighborhood in Aligarh to compare studios and reserve an open time slot.
+          </p>
+        </div>
+      </section>
+
+      <section class="search-band" aria-label="Filter Barber Shops">
+        <div class="container">
+          <form class="search-form" id="shops-search-form" novalidate>
+            <div class="field-group">
+              <label for="directory-name" class="field-label">Shop Name</label>
+              <input
+                type="text"
+                id="directory-name"
+                name="name"
+                class="field-input"
+                placeholder="Search by shop name..."
+                autocomplete="off"
+              />
+            </div>
+            <div class="field-group">
+              <label for="directory-location" class="field-label">Location</label>
+              <input
+                type="text"
+                id="directory-location"
+                name="location"
+                class="field-input"
+                placeholder="Civil Lines, Ramghat Road, Center Point..."
+                autocomplete="off"
+              />
+            </div>
+            <button type="submit" class="btn btn-primary">Filter Shops</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="notice-bar mb-6" id="shops-source-notice">
+            <div>
+              <strong>Checking Database Connection:</strong> Attempting to load active barber shops from <code>GET /api/shops.php</code>...
+            </div>
+          </div>
+
+          <div class="results-bar">
+            <span id="directory-results-count">Showing 3 shops</span>
+            <button type="button" class="btn btn-ghost btn-sm hidden" id="directory-clear-search">
+              Reset Filters
+            </button>
+          </div>
+
+          <div class="shops-grid" id="directory-shops-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="./index.html" class="brand-mark">Barber<span>Book</span></a>
+            <p class="footer-brand-copy">
+              A multi-shop barber appointment platform built for simple customer booking and clean shop-owner scheduling.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="./index.html">Home</a></li>
+              <li><a href="./shops.html">Explore Shops</a></li>
+              <li><a href="./booking.html">Book Appointment</a></li>
+              <li><a href="./index.html#about">About Us</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Shop Owners</h3>
+            <ul class="footer-links">
+              <li><a href="./login.html">Shop Owner Login</a></li>
+              <li><a href="./dashboard.html">Owner Dashboard</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+              <li>Civil Lines, Aligarh, UP</li>
+              <li class="tabular">+91 98000 00120</li>
+              <li>hello@barberbook.local</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>© <span id="footer-year">2026</span> BarberBook. All rights reserved.</p>
+          <p>Phase 1 Frontend Preview · Sample Shop Data</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Shop Details Modal -->
+    <div class="modal-backdrop" id="shop-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-shop-title">
+      <div class="modal-dialog">
+        <div class="modal-header">
+          <h2 id="modal-shop-title">Shop Details</h2>
+          <button type="button" class="modal-close" id="modal-close-btn" aria-label="Close modal">&times;</button>
+        </div>
+        <div class="modal-body" id="modal-shop-body"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="modal-dismiss-btn">Close</button>
+          <a href="./booking.html" class="btn btn-primary btn-sm" id="modal-book-link">Book Now</a>
+        </div>
+      </div>
+    </div>
+
+    <script src="./js/data.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>
